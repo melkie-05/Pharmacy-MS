@@ -1,0 +1,10 @@
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\bin\Debug\netstandard2.0\Pharmacy.Domain.deps.json
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\bin\Debug\netstandard2.0\Pharmacy.Domain.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\bin\Debug\netstandard2.0\Pharmacy.Domain.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.csproj.AssemblyReference.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.AssemblyInfoInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.AssemblyInfo.cs
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.csproj.CoreCompileInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Domain\obj\Debug\netstandard2.0\Pharmacy.Domain.pdb

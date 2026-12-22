@@ -1,0 +1,148 @@
+<UserControl x:Class="Pharmacy.Desktop.Views.OverviewView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Pharmacy.Desktop.Controls">
+    <StackPanel>
+        <!-- Welcome Header -->
+        <DockPanel Margin="0,0,0,14">
+            <StackPanel DockPanel.Dock="Left">
+                <TextBlock Text="{Binding Greeting}" Style="{StaticResource Text.SectionTitle}" FontSize="19" />
+                <TextBlock Text="Here is your pharmacy operational overview for today." Style="{StaticResource Text.Muted}" />
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                <controls:StatusBadge Text="{Binding ShiftStatusDisplay}" Severity="Info" Margin="0,0,8,0" />
+                <controls:StatusBadge Text="{Binding SyncQueueDisplay}" Severity="Success" Margin="0,0,8,0" />
+                <Button Content="Refresh" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding RefreshCommand}" />
+            </StackPanel>
+        </DockPanel>
+
+        <!-- 5 KPI Cards -->
+        <UniformGrid Columns="5" Margin="0,0,0,14">
+            <controls:MetricCard Margin="0,0,10,0" Title="Today's Sales" Value="{Binding TodaySalesDisplay}" Subtitle="Completed POS sales" IconGlyph="💵" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Gross Margin Est." Value="{Binding GrossMarginDisplay}" Subtitle="Sales minus unit cost" IconGlyph="📈" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Transactions" Value="{Binding TransactionsDisplay}" Subtitle="Invoices today" IconGlyph="🧾" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Low Stock Items" Value="{Binding LowStockDisplay}" Subtitle="At/below reorder level" IconGlyph="⚠" />
+            <controls:MetricCard Title="Expiry Alerts" Value="{Binding ExpiryAlertDisplay}" Subtitle="Expired or &lt;= 90 days" IconGlyph="⏰" />
+        </UniformGrid>
+
+        <!-- Middle Row: 7-Day Sales Overview Chart + Expiry Watchlist -->
+        <Grid Margin="0,0,0,14">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="58*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="42*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- 7-Day Sales Chart -->
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                        <TextBlock Text="Sales Overview (Last 7 Days)" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                        <controls:StatusBadge DockPanel.Dock="Right" Text="Live SQLite" Severity="Info" HorizontalAlignment="Right" />
+                    </DockPanel>
+
+                    <ItemsControl ItemsSource="{Binding SalesChartBars}" Height="185">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Rows="1" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Grid Margin="6,0">
+                                    <Grid.RowDefinitions>
+                                        <RowDefinition Height="*" />
+                                        <RowDefinition Height="Auto" />
+                                        <RowDefinition Height="Auto" />
+                                    </Grid.RowDefinitions>
+                                    <Border Grid.Row="0"
+                                            Width="32"
+                                            Height="{Binding BarHeight}"
+                                            VerticalAlignment="Bottom"
+                                            CornerRadius="6,6,0,0"
+                                            Background="{StaticResource Brush.ActionTeal}"
+                                            ToolTip="{Binding AmountDisplay}" />
+                                    <TextBlock Grid.Row="1" Text="{Binding Amount, StringFormat=N0}" FontSize="10.5" FontWeight="SemiBold" Foreground="{StaticResource Brush.PrimaryNavy}" HorizontalAlignment="Center" Margin="0,4,0,0" />
+                                    <TextBlock Grid.Row="2" Text="{Binding DayLabel}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" HorizontalAlignment="Center" />
+                                </Grid>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </DockPanel>
+            </Border>
+
+            <!-- Expiry Watchlist -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="Expiry Watchlist" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                        <Button DockPanel.Dock="Right" Content="View All →" Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="BatchExpiry" />
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding ExpiryWatchlist}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MaxHeight="210">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*" MinWidth="140" />
+                            <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="105" />
+                            <DataGridTextColumn Header="Expiry" Binding="{Binding ExpiryDateUtc, StringFormat=yyyy-MM-dd}" Width="95" />
+                            <DataGridTextColumn Header="Avail" Binding="{Binding AvailableQuantity, StringFormat=N0}" Width="60" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+
+        <!-- Bottom Row: Recent Transactions + Quick Actions Grid -->
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="62*" />
+                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="38*" />
+            </Grid.ColumnDefinitions>
+
+            <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,10">
+                        <TextBlock Text="Recent Transactions" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                        <Button DockPanel.Dock="Right" Content="View All →" Style="{StaticResource GhostButtonStyle}" HorizontalAlignment="Right"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Sales" />
+                    </DockPanel>
+                    <DataGrid ItemsSource="{Binding RecentTransactions}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MaxHeight="220">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Invoice #" Binding="{Binding InvoiceNumber}" Width="145" />
+                            <DataGridTextColumn Header="Cashier" Binding="{Binding CashierName}" Width="130" />
+                            <DataGridTextColumn Header="Total (ETB)" Binding="{Binding GrandTotal, StringFormat=N2}" Width="105" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="140" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                </DockPanel>
+            </Border>
+
+            <!-- Quick Actions -->
+            <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <DockPanel>
+                    <TextBlock DockPanel.Dock="Top" Text="Quick Actions" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,12" />
+                    <UniformGrid Columns="2" Rows="3">
+                        <Button Margin="0,0,8,8" MinHeight="56" Style="{StaticResource PrimaryButtonStyle}"
+                                Content="🛒 New Sale (POS)"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="POS" />
+                        <Button Margin="0,0,0,8" MinHeight="56" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="💊 Products"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Products" />
+                        <Button Margin="0,0,8,8" MinHeight="56" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="📥 New Purchase"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Purchases" />
+                        <Button Margin="0,0,0,8" MinHeight="56" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="🔄 Stock Transfer"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Transfers" />
+                        <Button Margin="0,0,8,0" MinHeight="56" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="📊 View Reports"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Reports" />
+                        <Button Margin="0,0,0,0" MinHeight="56" Style="{StaticResource SecondaryButtonStyle}"
+                                Content="⚙ Settings"
+                                Command="{Binding DataContext.NavigateByKeyCommand, RelativeSource={RelativeSource AncestorType=Window}}" CommandParameter="Settings" />
+                    </UniformGrid>
+                </DockPanel>
+            </Border>
+        </Grid>
+    </StackPanel>
+</UserControl>

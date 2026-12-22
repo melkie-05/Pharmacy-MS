@@ -1,0 +1,28 @@
+<UserControl x:Class="Pharmacy.Desktop.Controls.EmptyState"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource CardStyle}" Padding="32" HorizontalAlignment="Stretch">
+        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="460">
+            <Border Width="48"
+                    Height="48"
+                    CornerRadius="24"
+                    Background="{StaticResource Brush.ActionTealSoft}"
+                    HorizontalAlignment="Center"
+                    Margin="0,0,0,16">
+                <TextBlock x:Name="IconText"
+                           FontSize="20"
+                           HorizontalAlignment="Center"
+                           VerticalAlignment="Center"
+                           Foreground="{StaticResource Brush.ActionTeal}" />
+            </Border>
+            <TextBlock x:Name="TitleText"
+                       Style="{StaticResource Text.SectionTitle}"
+                       TextAlignment="Center"
+                       Margin="0,0,0,8" />
+            <TextBlock x:Name="MessageText"
+                       Style="{StaticResource Text.Muted}"
+                       TextWrapping="Wrap"
+                       TextAlignment="Center" />
+        </StackPanel>
+    </Border>
+</UserControl>

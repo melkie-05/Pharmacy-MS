@@ -1,0 +1,15 @@
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Validation.deps.json
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Validation.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Validation.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Contracts.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Domain.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Domain.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\bin\Debug\netstandard2.0\Pharmacy.Contracts.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.csproj.AssemblyReference.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.GeneratedMSBuildEditorConfig.editorconfig
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.AssemblyInfoInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.AssemblyInfo.cs
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.csproj.CoreCompileInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.41319FB3.Up2Date
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.pdb

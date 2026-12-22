@@ -1,0 +1,157 @@
+<UserControl x:Class="Pharmacy.Desktop.Views.InventoryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Pharmacy.Desktop.Controls">
+    <StackPanel>
+        <!-- Valuation KPI Strip (Matches 05. Inventory & Stock Management Blueprint) -->
+        <UniformGrid Columns="4" Margin="0,0,0,14">
+            <controls:MetricCard Margin="0,0,10,0" Title="Total Stock Valuation" Value="{Binding TotalValuationDisplay}" Subtitle="Cost value across batches" IconGlyph="💰" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Active SKUs" Value="{Binding ActiveSkusDisplay}" Subtitle="Products with stock" IconGlyph="💊" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Quarantined / Hold" Value="{Binding QuarantinedCountDisplay}" Subtitle="Excluded from POS" IconGlyph="⛔" />
+            <controls:MetricCard Title="Low Stock Alerts" Value="{Binding LowStockCountDisplay}" Subtitle="Below reorder threshold" IconGlyph="⚠" />
+        </UniformGrid>
+
+        <TabControl SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent" BorderThickness="0">
+            <!-- TAB 1: STOCK ON HAND -->
+            <TabItem Header="Stock on Hand">
+                <Border Margin="0,12,0,0" Style="{StaticResource CardStyle}">
+                    <DockPanel>
+                        <WrapPanel DockPanel.Dock="Top" Orientation="Horizontal" Margin="0,0,0,12">
+                            <TextBox Width="230" Margin="0,2,8,2" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}" ToolTip="Search SKU, product, generic, or batch #" />
+                            <ComboBox Width="170" Height="34" Margin="0,2,8,2" ItemsSource="{Binding Warehouses}" SelectedItem="{Binding SelectedWarehouse}" DisplayMemberPath="Name" />
+                            <ComboBox Width="135" Height="34" Margin="0,2,8,2" ItemsSource="{Binding ExpiryFilters}" SelectedItem="{Binding SelectedExpiryFilter}" />
+                            <Button Content="Refresh" Style="{StaticResource PrimaryButtonStyle}" Margin="0,2,0,2" Command="{Binding LoadBalancesCommand}" />
+                        </WrapPanel>
+
+                        <DataGrid ItemsSource="{Binding StockBalances}" SelectedItem="{Binding SelectedBalance}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="320">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Medicine / Generic" Binding="{Binding ProductName}" Width="190" />
+                                <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="95" />
+                                <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="115" />
+                                <DataGridTextColumn Header="Expiry (UTC)" Binding="{Binding ExpiryDateUtc, StringFormat=yyyy-MM-dd}" Width="105" />
+                                <DataGridTextColumn Header="Available" Binding="{Binding AvailableQuantity, StringFormat=N0}" Width="85" />
+                                <DataGridTextColumn Header="Reserved" Binding="{Binding ReservedQuantity, StringFormat=N0}" Width="80" />
+                                <DataGridTextColumn Header="On Hand" Binding="{Binding OnHandQuantity, StringFormat=N0}" Width="80" />
+                                <DataGridTextColumn Header="Status" Binding="{Binding BatchStatus}" Width="95" />
+                                <DataGridTemplateColumn Header="Actions" Width="*" MinWidth="140">
+                                    <DataGridTemplateColumn.CellTemplate>
+                                        <DataTemplate>
+                                            <StackPanel Orientation="Horizontal">
+                                                <Button Content="Adjust" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                        Command="{Binding DataContext.SelectForAdjustCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                                <Button Content="Hold/Release" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4"
+                                                        Command="{Binding DataContext.HoldBatchCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                                            </StackPanel>
+                                        </DataTemplate>
+                                    </DataGridTemplateColumn.CellTemplate>
+                                </DataGridTemplateColumn>
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- TAB 2: APPEND-ONLY STOCK MOVEMENTS -->
+            <TabItem Header="Stock Movements">
+                <Border Margin="0,12,0,0" Style="{StaticResource CardStyle}">
+                    <DockPanel>
+                        <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                            <TextBlock Text="Append-Only Stock Movement Ledger" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                            <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding LoadMovementsCommand}" />
+                        </DockPanel>
+                        <DataGrid ItemsSource="{Binding StockMovements}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="340">
+                            <DataGrid.Columns>
+                                <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
+                                <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="200" />
+                                <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="120" />
+                                <DataGridTextColumn Header="Type" Binding="{Binding MovementType}" Width="140" />
+                                <DataGridTextColumn Header="Qty Delta" Binding="{Binding QuantityDelta, StringFormat='+#,##0.##;-#,##0.##;0'}" Width="100" />
+                                <DataGridTextColumn Header="Reference" Binding="{Binding ReferenceDocument}" Width="150" />
+                                <DataGridTextColumn Header="Reason" Binding="{Binding Reason}" Width="*" MinWidth="140" />
+                            </DataGrid.Columns>
+                        </DataGrid>
+                    </DockPanel>
+                </Border>
+            </TabItem>
+
+            <!-- TAB 3: STOCK ADJUSTMENTS -->
+            <TabItem Header="Stock Adjustments">
+                <Border Margin="0,12,0,0" Style="{StaticResource CardStyle}">
+                    <StackPanel MaxWidth="520" HorizontalAlignment="Left">
+                        <TextBlock Text="Post Stock Adjustment" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,4" />
+                        <TextBlock Text="Every adjustment writes an immutable ledger entry with a mandatory reason." Style="{StaticResource Text.Muted}" Margin="0,0,0,14" />
+
+                        <Border Background="{StaticResource Brush.SurfaceAlt}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="12" Margin="0,0,0,12">
+                            <StackPanel>
+                                <TextBlock Text="{Binding SelectedBalance.ProductName, FallbackValue='Select a batch from Stock on Hand tab'}" FontWeight="SemiBold" />
+                                <TextBlock Text="{Binding SelectedBalance.BatchNumber, StringFormat='Batch: {0}', FallbackValue=''}" Style="{StaticResource Text.Muted}" />
+                            </StackPanel>
+                        </Border>
+
+                        <TextBlock Text="Adjustment Type" Style="{StaticResource Text.Label}" />
+                        <ComboBox Height="34" ItemsSource="{Binding AdjustmentTypes}" SelectedItem="{Binding AdjustmentType}" Margin="0,0,0,10" />
+
+                        <TextBlock Text="Quantity Delta (+/-)" Style="{StaticResource Text.Label}" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding AdjustmentDelta, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+
+                        <TextBlock Text="Reason *" Style="{StaticResource Text.Label}" />
+                        <TextBox Style="{StaticResource ModernTextBoxStyle}" Height="68" AcceptsReturn="True" TextWrapping="Wrap" Text="{Binding AdjustmentReason, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16" />
+
+                        <Button Content="Post Adjustment" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Left" Command="{Binding PostAdjustmentCommand}" />
+                    </StackPanel>
+                </Border>
+            </TabItem>
+
+            <!-- TAB 4: PHYSICAL STOCK COUNTS -->
+            <TabItem Header="Stock Counts (Audit)">
+                <Grid Margin="0,12,0,0">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="320" />
+                        <ColumnDefinition Width="16" />
+                        <ColumnDefinition Width="*" />
+                    </Grid.ColumnDefinitions>
+
+                    <Border Grid.Column="0" Style="{StaticResource CardStyle}">
+                        <DockPanel>
+                            <StackPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <TextBlock Text="Count Sessions" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,8" />
+                                <CheckBox Content="Blind Count (Hide System Qty)" IsChecked="{Binding IsBlindCount}" Margin="0,0,0,8" />
+                                <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding CountNotes, UpdateSourceTrigger=PropertyChanged}" ToolTip="Session notes" Margin="0,0,0,8" />
+                                <Button Content="+ Start Stock Count" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding StartStockCountCommand}" />
+                            </StackPanel>
+
+                            <ListBox ItemsSource="{Binding StockCounts}" SelectedItem="{Binding SelectedStockCount}" BorderThickness="0" MinHeight="220">
+                                <ListBox.ItemTemplate>
+                                    <DataTemplate>
+                                        <StackPanel Margin="4,6">
+                                            <TextBlock Text="{Binding CountNumber}" FontWeight="SemiBold" />
+                                            <TextBlock Text="{Binding Status}" FontSize="11" Foreground="{StaticResource Brush.TextMuted}" />
+                                        </StackPanel>
+                                    </DataTemplate>
+                                </ListBox.ItemTemplate>
+                            </ListBox>
+                        </DockPanel>
+                    </Border>
+
+                    <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                        <DockPanel>
+                            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                                <TextBlock Text="Count Sheet" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                                <Button DockPanel.Dock="Right" Content="Post Count Variances" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding PostStockCountCommand}" />
+                            </DockPanel>
+
+                            <DataGrid ItemsSource="{Binding ActiveCountLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="False" MinHeight="260">
+                                <DataGrid.Columns>
+                                    <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*" MinWidth="140" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="140" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="System Qty" Binding="{Binding SystemQuantity, StringFormat=N2}" Width="110" IsReadOnly="True" />
+                                    <DataGridTextColumn Header="Counted Qty" Binding="{Binding CountedQuantity, UpdateSourceTrigger=PropertyChanged}" Width="120" />
+                                </DataGrid.Columns>
+                            </DataGrid>
+                        </DockPanel>
+                    </Border>
+                </Grid>
+            </TabItem>
+        </TabControl>
+    </StackPanel>
+</UserControl>

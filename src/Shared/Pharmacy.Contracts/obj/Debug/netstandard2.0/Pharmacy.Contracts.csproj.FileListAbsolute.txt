@@ -1,0 +1,10 @@
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\bin\Debug\netstandard2.0\Pharmacy.Contracts.deps.json
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\bin\Debug\netstandard2.0\Pharmacy.Contracts.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\bin\Debug\netstandard2.0\Pharmacy.Contracts.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.csproj.AssemblyReference.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.GeneratedMSBuildEditorConfig.editorconfig
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.AssemblyInfoInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.AssemblyInfo.cs
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.csproj.CoreCompileInputs.cache
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.dll
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Contracts\obj\Debug\netstandard2.0\Pharmacy.Contracts.pdb

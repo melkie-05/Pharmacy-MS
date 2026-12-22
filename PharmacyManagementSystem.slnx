@@ -1,0 +1,20 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/Backend/">
+    <Project Path="src/Backend/Pharmacy.Api/Pharmacy.Api.csproj" />
+    <Project Path="src/Backend/Pharmacy.Server.Infrastructure/Pharmacy.Server.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Desktop.Modern/">
+    <Project Path="src/Desktop.Modern/Pharmacy.Desktop/Pharmacy.Desktop.csproj" />
+    <Project Path="src/Desktop.Modern/Pharmacy.Infrastructure/Pharmacy.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/src/Shared/">
+    <Project Path="src/Shared/Pharmacy.Application/Pharmacy.Application.csproj" />
+    <Project Path="src/Shared/Pharmacy.Contracts/Pharmacy.Contracts.csproj" />
+    <Project Path="src/Shared/Pharmacy.Domain/Pharmacy.Domain.csproj" />
+    <Project Path="src/Shared/Pharmacy.Validation/Pharmacy.Validation.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Pharmacy.Tests/Pharmacy.Tests.csproj" />
+  </Folder>
+</Solution>

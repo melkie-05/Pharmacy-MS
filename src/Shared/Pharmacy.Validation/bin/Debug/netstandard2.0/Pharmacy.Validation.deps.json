@@ -1,0 +1,54 @@
+{
+  "runtimeTarget": {
+    "name": ".NETStandard,Version=v2.0/",
+    "signature": ""
+  },
+  "compilationOptions": {},
+  "targets": {
+    ".NETStandard,Version=v2.0": {},
+    ".NETStandard,Version=v2.0/": {
+      "Pharmacy.Validation/1.0.0": {
+        "dependencies": {
+          "Pharmacy.Contracts": "1.0.0",
+          "Pharmacy.Domain": "1.0.0"
+        },
+        "runtime": {
+          "Pharmacy.Validation.dll": {}
+        }
+      },
+      "Pharmacy.Contracts/1.0.0": {
+        "runtime": {
+          "Pharmacy.Contracts.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      },
+      "Pharmacy.Domain/1.0.0": {
+        "runtime": {
+          "Pharmacy.Domain.dll": {
+            "assemblyVersion": "1.0.0.0",
+            "fileVersion": "1.0.0.0"
+          }
+        }
+      }
+    }
+  },
+  "libraries": {
+    "Pharmacy.Validation/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Pharmacy.Contracts/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    },
+    "Pharmacy.Domain/1.0.0": {
+      "type": "project",
+      "serviceable": false,
+      "sha512": ""
+    }
+  }
+}

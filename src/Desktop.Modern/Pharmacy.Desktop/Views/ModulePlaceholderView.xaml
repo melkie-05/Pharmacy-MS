@@ -1,0 +1,10 @@
+<UserControl x:Class="Pharmacy.Desktop.Views.ModulePlaceholderView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Pharmacy.Desktop.Controls">
+    <Grid VerticalAlignment="Top">
+        <controls:EmptyState Title="{Binding ModuleTitle}"
+                             Message="{Binding Description}"
+                             IconGlyph="🧩" />
+    </Grid>
+</UserControl>

@@ -1,0 +1,31 @@
+<UserControl x:Class="Pharmacy.Desktop.Views.NotificationsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <Border Style="{StaticResource CardStyle}">
+        <DockPanel>
+            <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                <TextBlock Text="Operational Notifications &amp; Alerts" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                <Button DockPanel.Dock="Right" Content="Scan Inventory &amp; Expiry Alerts" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding ScanAlertsCommand}" />
+            </DockPanel>
+
+            <DataGrid ItemsSource="{Binding Notifications}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Time (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
+                    <DataGridTextColumn Header="Severity" Binding="{Binding Severity}" Width="90" />
+                    <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="110" />
+                    <DataGridTextColumn Header="Title" Binding="{Binding Title}" Width="200" />
+                    <DataGridTextColumn Header="Message" Binding="{Binding Message}" Width="*" MinWidth="140" />
+                    <DataGridCheckBoxColumn Header="Read" Binding="{Binding IsRead}" Width="65" />
+                    <DataGridTemplateColumn Header="Action" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <Button Content="Mark Read" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4"
+                                        Command="{Binding DataContext.MarkReadCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </DockPanel>
+    </Border>
+</UserControl>

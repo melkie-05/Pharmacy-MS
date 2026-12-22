@@ -1,0 +1,47 @@
+<UserControl x:Class="Pharmacy.Desktop.Views.SyncCenterView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:controls="clr-namespace:Pharmacy.Desktop.Controls">
+    <StackPanel>
+        <!-- KPI Strip -->
+        <UniformGrid Columns="4" Margin="0,0,0,14">
+            <controls:MetricCard Margin="0,0,10,0" Title="Operating Mode" Value="{Binding ConnectionStatus}" Subtitle="Never blocks local POS" IconGlyph="☁" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Pending Outbox" Value="{Binding PendingCountDisplay}" Subtitle="Queued with idempotency keys" IconGlyph="📤" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Conflicts / Failed" Value="{Binding FailedCountDisplay}" Subtitle="Requires review" IconGlyph="⚠" />
+            <controls:MetricCard Title="Synced Events" Value="{Binding SyncedCountDisplay}" Subtitle="Confirmed centrally" IconGlyph="✅" />
+        </UniformGrid>
+
+        <!-- Config Bar -->
+        <Border Style="{StaticResource CardStyle}" Margin="0,0,0,14">
+            <WrapPanel Orientation="Horizontal" VerticalAlignment="Center">
+                <CheckBox Content="Enable Cloud / Central HQ Sync" IsChecked="{Binding IsCloudSyncEnabled}" VerticalAlignment="Center" Margin="0,0,16,0" />
+                <TextBlock Text="Central API URL:" Style="{StaticResource Text.Body}" VerticalAlignment="Center" Margin="0,0,8,0" />
+                <TextBox Width="280" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding CentralApiUrl, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,10,0" />
+                <Button Content="Save Config" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,8,0" Command="{Binding SaveSyncConfigCommand}" />
+                <Button Content="Check Queue &amp; Sync" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding TestSyncNowCommand}" />
+            </WrapPanel>
+        </Border>
+
+        <!-- Outbox Queue -->
+        <Border Style="{StaticResource CardStyle}">
+            <DockPanel>
+                <DockPanel DockPanel.Dock="Top" Margin="0,0,0,12">
+                    <TextBlock Text="Transactional Outbox Queue" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
+                    <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding LoadOutboxCommand}" />
+                </DockPanel>
+
+                <DataGrid ItemsSource="{Binding OutboxEvents}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="300">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="Created (UTC)" Binding="{Binding CreatedAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="145" />
+                        <DataGridTextColumn Header="Idempotency Key" Binding="{Binding IdempotencyKey}" Width="225" />
+                        <DataGridTextColumn Header="Aggregate" Binding="{Binding AggregateType}" Width="110" />
+                        <DataGridTextColumn Header="Event" Binding="{Binding EventType}" Width="135" />
+                        <DataGridTextColumn Header="Device" Binding="{Binding DeviceCode}" Width="140" />
+                        <DataGridTextColumn Header="Retries" Binding="{Binding RetryCount}" Width="70" />
+                        <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="140" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </DockPanel>
+        </Border>
+    </StackPanel>
+</UserControl>
