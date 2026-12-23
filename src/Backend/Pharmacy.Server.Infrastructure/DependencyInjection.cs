@@ -33,6 +33,8 @@ public static class DependencyInjection
                 });
         });
 
+        services.AddScoped<ServerDatabaseSeeder>();
+
         return services;
     }
 }

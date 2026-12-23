@@ -5,15 +5,17 @@ export default {
     extend: {
       colors: {
         navy: {
-          DEFAULT: '#0F293A',
-          dark: '#0A1D29',
-          light: '#193D54'
+          DEFAULT: '#16324F',
+          dark: '#0F243A',
+          light: '#1F4469'
         },
         teal: {
-          DEFAULT: '#0D9488',
-          hover: '#0F766E',
-          soft: '#E6F7F4'
-        }
+          DEFAULT: '#176B87',
+          hover: '#12566D',
+          soft: '#E6F4F8'
+        },
+        canvas: '#F5F7FA',
+        borderc: '#D9E2EC'
       }
     }
   },

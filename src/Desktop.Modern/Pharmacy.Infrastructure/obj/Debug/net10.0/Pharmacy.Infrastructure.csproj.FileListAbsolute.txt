@@ -20,3 +20,4 @@ D:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Infrastructure\obj\Debug
 D:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Infrastructure\obj\Debug\net10.0\Pharmacy.Infrastructure.pdb
 D:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Infrastructure\obj\Debug\net10.0\Pharmacy.Infrastructure.genruntimeconfig.cache
 D:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Infrastructure\obj\Debug\net10.0\ref\Pharmacy.Infrastructure.dll
+D:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Infrastructure\obj\Debug\net10.0\Pharmacy.Infrastructure.sourcelink.json

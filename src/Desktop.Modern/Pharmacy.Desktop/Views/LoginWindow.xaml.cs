@@ -1,4 +1,4 @@
-using System.Windows;
+﻿using System.Windows;
 using Pharmacy.Desktop.ViewModels;
 
 namespace Pharmacy.Desktop.Views;
@@ -25,7 +25,11 @@ public partial class LoginWindow : Window
             }
         };
 
-        Loaded += (_, _) => UsernameBox.Focus();
+        Loaded += async (_, _) =>
+        {
+            await _viewModel.InitializeAsync();
+            UsernameBox.Focus();
+        };
     }
 
     private void OnPasswordChanged(object sender, RoutedEventArgs e)

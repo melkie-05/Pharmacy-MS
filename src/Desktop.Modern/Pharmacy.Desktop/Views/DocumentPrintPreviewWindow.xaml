@@ -24,7 +24,7 @@
 
                 <WrapPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center">
                     <Border Width="32" Height="32" CornerRadius="6" Background="{StaticResource Brush.SuccessSoft}" Margin="0,0,10,0" VerticalAlignment="Center">
-                        <TextBlock Text="🖨" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
+                        <TextBlock Text="&#xE749;" FontFamily="Segoe MDL2 Assets" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>
                     <TextBlock x:Name="HeaderTitleText" Style="{StaticResource Text.SectionTitle}" VerticalAlignment="Center" Margin="0,0,10,0" />
                     <Border Background="{StaticResource Brush.SuccessSoft}" CornerRadius="6" Padding="8,4" VerticalAlignment="Center">
@@ -33,19 +33,19 @@
                 </WrapPanel>
 
                 <WrapPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Right">
-                    <Button Content="📥 Export HTML"
+                    <Button Content="Export HTML"
                             Style="{StaticResource PrimaryButtonStyle}"
                             Margin="0,2,8,2"
                             Click="OnExportClick" />
-                    <Button Content="🔗 Share Link"
+                    <Button Content="Share Link"
                             Style="{StaticResource SecondaryButtonStyle}"
                             Margin="0,2,8,2"
                             Click="OnShareClick" />
-                    <Button Content="🖨 Print / Save PDF"
+                    <Button Content="Print / Save PDF"
                             Style="{StaticResource SecondaryButtonStyle}"
                             Margin="0,2,8,2"
                             Click="OnPrintClick" />
-                    <Button Content="✕"
+                    <Button Content="&#xE711;" FontFamily="Segoe MDL2 Assets"
                             Style="{StaticResource GhostButtonStyle}"
                             Margin="0,2,0,2"
                             Click="OnCloseClick" />

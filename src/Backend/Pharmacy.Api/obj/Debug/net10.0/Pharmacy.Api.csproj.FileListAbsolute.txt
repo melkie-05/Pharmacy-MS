@@ -13,7 +13,6 @@ D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Asp.Versi
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Asp.Versioning.Mvc.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Asp.Versioning.Mvc.ApiExplorer.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
-D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Abstractions.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\Microsoft.EntityFrameworkCore.Relational.dll
@@ -120,3 +119,4 @@ D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\BuildHost
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\BuildHost-netcore\tr\System.CommandLine.resources.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\BuildHost-netcore\zh-Hans\System.CommandLine.resources.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\bin\Debug\net10.0\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll
+D:\PharmacyManagementSystem\src\Backend\Pharmacy.Api\obj\Debug\net10.0\Pharmacy.Api.sourcelink.json

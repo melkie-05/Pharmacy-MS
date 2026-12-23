@@ -5,10 +5,10 @@
     <StackPanel>
         <!-- Valuation KPI Strip (Matches 05. Inventory & Stock Management Blueprint) -->
         <UniformGrid Columns="4" Margin="0,0,0,14">
-            <controls:MetricCard Margin="0,0,10,0" Title="Total Stock Valuation" Value="{Binding TotalValuationDisplay}" Subtitle="Cost value across batches" IconGlyph="💰" />
-            <controls:MetricCard Margin="0,0,10,0" Title="Active SKUs" Value="{Binding ActiveSkusDisplay}" Subtitle="Products with stock" IconGlyph="💊" />
-            <controls:MetricCard Margin="0,0,10,0" Title="Quarantined / Hold" Value="{Binding QuarantinedCountDisplay}" Subtitle="Excluded from POS" IconGlyph="⛔" />
-            <controls:MetricCard Title="Low Stock Alerts" Value="{Binding LowStockCountDisplay}" Subtitle="Below reorder threshold" IconGlyph="⚠" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Total Stock Valuation" Value="{Binding TotalValuationDisplay}" Subtitle="Cost value across batches" IconGlyph="&#xE825;" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Active SKUs" Value="{Binding ActiveSkusDisplay}" Subtitle="Products with stock" IconGlyph="&#xE8F1;" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Quarantined / Hold" Value="{Binding QuarantinedCountDisplay}" Subtitle="Excluded from POS" IconGlyph="&#xE783;" />
+            <controls:MetricCard Title="Low Stock Alerts" Value="{Binding LowStockCountDisplay}" Subtitle="Below reorder threshold" IconGlyph="&#xE7BA;" />
         </UniformGrid>
 
         <TabControl SelectedIndex="{Binding SelectedTabIndex}" Background="Transparent" BorderThickness="0">
@@ -23,7 +23,7 @@
                             <Button Content="Refresh" Style="{StaticResource PrimaryButtonStyle}" Margin="0,2,0,2" Command="{Binding LoadBalancesCommand}" />
                         </WrapPanel>
 
-                        <DataGrid ItemsSource="{Binding StockBalances}" SelectedItem="{Binding SelectedBalance}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="320">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding StockBalances}" SelectedItem="{Binding SelectedBalance}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="320">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Medicine / Generic" Binding="{Binding ProductName}" Width="190" />
                                 <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="95" />
@@ -37,9 +37,9 @@
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Content="Adjust" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE8EF;" ToolTip="Adjust"
                                                         Command="{Binding DataContext.SelectForAdjustCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <Button Content="Hold/Release" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE8F0;" ToolTip="Hold / Release"
                                                         Command="{Binding DataContext.HoldBatchCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                                             </StackPanel>
                                         </DataTemplate>
@@ -59,7 +59,7 @@
                             <TextBlock Text="Append-Only Stock Movement Ledger" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
                             <Button DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource SecondaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding LoadMovementsCommand}" />
                         </DockPanel>
-                        <DataGrid ItemsSource="{Binding StockMovements}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="340">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding StockMovements}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="340">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
                                 <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="200" />
@@ -140,7 +140,7 @@
                                 <Button DockPanel.Dock="Right" Content="Post Count Variances" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding PostStockCountCommand}" />
                             </DockPanel>
 
-                            <DataGrid ItemsSource="{Binding ActiveCountLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="False" MinHeight="260">
+                            <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding ActiveCountLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="False" MinHeight="260">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*" MinWidth="140" IsReadOnly="True" />
                                     <DataGridTextColumn Header="Batch #" Binding="{Binding BatchNumber}" Width="140" IsReadOnly="True" />

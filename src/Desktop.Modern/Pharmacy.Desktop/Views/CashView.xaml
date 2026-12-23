@@ -5,54 +5,100 @@
     <Grid>
         <Grid.RowDefinitions>
             <RowDefinition Height="Auto" />
-            <RowDefinition Height="16" />
+            <RowDefinition Height="14" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="14" />
             <RowDefinition Height="*" />
         </Grid.RowDefinitions>
 
-        <!-- Top Shift Controls + Expense Form -->
-        <Grid Grid.Row="0">
+        <!-- SRS Screen 13: 4 Shift KPI Cards -->
+        <UniformGrid Grid.Row="0" Columns="4">
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,8,0">
+                <StackPanel>
+                    <TextBlock Text="Shift ID" Style="{StaticResource Text.CardTitle}" />
+                    <TextBlock Text="{Binding ActiveShift.ShiftNumber, FallbackValue='No Open Shift'}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Brush.PrimaryNavy}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="Cashier" Style="{StaticResource Text.CardTitle}" />
+                    <TextBlock Text="{Binding ActiveShift.CashierName, FallbackValue='Current Cashier'}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Brush.PrimaryNavy}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Margin="4,0,4,0">
+                <StackPanel>
+                    <TextBlock Text="Opening Float" Style="{StaticResource Text.CardTitle}" />
+                    <TextBlock Text="{Binding ActiveShift.OpeningFloat, StringFormat={}{0:N2} ETB, FallbackValue='0.00 ETB'}" FontSize="15" FontWeight="Bold" Foreground="{StaticResource Brush.ActionTeal}" Margin="0,6,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardStyle}" Margin="8,0,0,0">
+                <StackPanel>
+                    <TextBlock Text="Status" Style="{StaticResource Text.CardTitle}" />
+                    <controls:StatusBadge Text="{Binding ShiftStatusText}" Severity="Info" Margin="0,6,0,0" HorizontalAlignment="Left" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- SRS Screen 13: 3-Column Reconciliation & Expense Panel -->
+        <Grid Grid.Row="2">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
-                <ColumnDefinition Width="16" />
+                <ColumnDefinition Width="12" />
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="12" />
                 <ColumnDefinition Width="*" />
             </Grid.ColumnDefinitions>
 
+            <!-- Col 1: Open Shift & Counted Cash -->
             <Border Grid.Column="0" Style="{StaticResource CardStyle}">
                 <StackPanel>
-                    <DockPanel Margin="0,0,0,10">
-                        <TextBlock Text="Cashier Shift Management" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
-                        <controls:StatusBadge DockPanel.Dock="Right" Text="{Binding ShiftStatusText}" Severity="Info" HorizontalAlignment="Right" />
-                    </DockPanel>
-
+                    <TextBlock Text="Shift Open &amp; Blind Cash Count" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,10" />
+                    <TextBlock Text="Opening Float (ETB)" Style="{StaticResource Text.Label}" />
                     <Grid Margin="0,0,0,10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="8" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding OpeningFloatInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="Opening Float (ETB)" />
+                        <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding OpeningFloatInput, UpdateSourceTrigger=PropertyChanged}" />
                         <Button Grid.Column="2" Content="Open Shift" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding OpenShiftCommand}" />
                     </Grid>
 
-                    <TextBlock Text="Expected Cash in Drawer" Style="{StaticResource Text.Label}" />
-                    <TextBlock Text="{Binding ActiveShift.ExpectedCash, StringFormat={}{0:N2} ETB, FallbackValue='0.00 ETB'}" Style="{StaticResource Text.KpiValue}" Margin="0,0,0,10" />
-
-                    <Grid>
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="150" />
-                            <ColumnDefinition Width="8" />
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="8" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding CountedCashInput, UpdateSourceTrigger=PropertyChanged}" ToolTip="Counted Cash" />
-                        <TextBox Grid.Column="2" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ClosingNotes, UpdateSourceTrigger=PropertyChanged}" ToolTip="Closing Notes" />
-                        <Button Grid.Column="4" Content="Close Shift" Style="{StaticResource DangerButtonStyle}" Command="{Binding CloseShiftCommand}" />
-                    </Grid>
+                    <TextBlock Text="Counted Cash (ETB)" Style="{StaticResource Text.Label}" />
+                    <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding CountedCashInput, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
+                    <TextBlock Text="Closing Notes / Variance Reason" Style="{StaticResource Text.Label}" />
+                    <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ClosingNotes, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,10" />
+                    <Button Content="Close Shift &amp; Lock Register" Style="{StaticResource DangerButtonStyle}" Command="{Binding CloseShiftCommand}" />
                 </StackPanel>
             </Border>
 
+            <!-- Col 2: Expected Cash Summary -->
             <Border Grid.Column="2" Style="{StaticResource CardStyle}">
+                <StackPanel>
+                    <TextBlock Text="Expected Totals &amp; Variance" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,10" />
+                    <Border Background="{StaticResource Brush.SurfaceAlt}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+                        <DockPanel>
+                            <TextBlock Text="Opening Float" Foreground="{StaticResource Brush.TextSecondary}" />
+                            <TextBlock Text="{Binding ActiveShift.OpeningFloat, StringFormat={}{0:N2} ETB, FallbackValue='0.00 ETB'}" FontWeight="SemiBold" HorizontalAlignment="Right" />
+                        </DockPanel>
+                    </Border>
+                    <Border Background="{StaticResource Brush.ActionTealSoft}" BorderBrush="{StaticResource Brush.ActionTeal}" BorderThickness="1" CornerRadius="6" Padding="10" Margin="0,0,0,8">
+                        <DockPanel>
+                            <TextBlock Text="Expected Cash in Drawer" FontWeight="SemiBold" Foreground="{StaticResource Brush.PrimaryNavy}" />
+                            <TextBlock Text="{Binding ActiveShift.ExpectedCash, StringFormat={}{0:N2} ETB, FallbackValue='0.00 ETB'}" FontWeight="Bold" Foreground="{StaticResource Brush.ActionTeal}" HorizontalAlignment="Right" />
+                        </DockPanel>
+                    </Border>
+                    <Border Background="{StaticResource Brush.SurfaceAlt}" BorderBrush="{StaticResource Brush.Border}" BorderThickness="1" CornerRadius="6" Padding="10">
+                        <DockPanel>
+                            <TextBlock Text="Recorded Variance" Foreground="{StaticResource Brush.TextSecondary}" />
+                            <TextBlock Text="{Binding ActiveShift.Variance, StringFormat={}{0:N2} ETB, FallbackValue='0.00 ETB'}" FontWeight="Bold" Foreground="{StaticResource Brush.Warning}" HorizontalAlignment="Right" />
+                        </DockPanel>
+                    </Border>
+                </StackPanel>
+            </Border>
+
+            <!-- Col 3: Petty Cash / Expense -->
+            <Border Grid.Column="4" Style="{StaticResource CardStyle}">
                 <StackPanel>
                     <TextBlock Text="Record Petty Cash / Expense" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,10" />
                     <TextBlock Text="Category" Style="{StaticResource Text.Label}" />
@@ -61,21 +107,22 @@
                     <TextBlock Text="Description *" Style="{StaticResource Text.Label}" />
                     <TextBox Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ExpenseDescription, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,8" />
 
+                    <TextBlock Text="Amount (ETB)" Style="{StaticResource Text.Label}" />
                     <Grid>
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="12" />
+                            <ColumnDefinition Width="8" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ExpenseAmount, UpdateSourceTrigger=PropertyChanged}" ToolTip="Amount (ETB)" />
-                        <Button Grid.Column="2" Content="+ Record Expense" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding RecordExpenseCommand}" />
+                        <TextBox Grid.Column="0" Style="{StaticResource ModernTextBoxStyle}" Text="{Binding ExpenseAmount, UpdateSourceTrigger=PropertyChanged}" />
+                        <Button Grid.Column="2" Content="+ Expense" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding RecordExpenseCommand}" />
                     </Grid>
                 </StackPanel>
             </Border>
         </Grid>
 
         <!-- Bottom History Tables -->
-        <Grid Grid.Row="2">
+        <Grid Grid.Row="4">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="16" />
@@ -85,14 +132,14 @@
             <Border Grid.Column="0" Style="{StaticResource CardStyle}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="Shift Reconciliation History" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,10" />
-                    <DataGrid ItemsSource="{Binding ShiftHistory}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding ShiftHistory}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Shift #" Binding="{Binding ShiftNumber}" Width="140" />
                             <DataGridTextColumn Header="Cashier" Binding="{Binding CashierName}" Width="130" />
                             <DataGridTextColumn Header="Expected" Binding="{Binding ExpectedCash, StringFormat=N2}" Width="95" />
                             <DataGridTextColumn Header="Counted" Binding="{Binding CountedCash, StringFormat=N2}" Width="95" />
                             <DataGridTextColumn Header="Variance" Binding="{Binding Variance, StringFormat=N2}" Width="85" />
-                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="140" />
+                            <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="*" MinWidth="120" />
                         </DataGrid.Columns>
                     </DataGrid>
                 </DockPanel>
@@ -101,7 +148,7 @@
             <Border Grid.Column="2" Style="{StaticResource CardStyle}">
                 <DockPanel>
                     <TextBlock DockPanel.Dock="Top" Text="Expenses" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,10" />
-                    <DataGrid ItemsSource="{Binding Expenses}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Expenses}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Expense #" Binding="{Binding ExpenseNumber}" Width="140" />
                             <DataGridTextColumn Header="Category" Binding="{Binding Category}" Width="110" />

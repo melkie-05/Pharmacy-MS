@@ -22,10 +22,10 @@
 
         <!-- Chain KPIs -->
         <UniformGrid Columns="4" Margin="0,0,0,14">
-            <controls:MetricCard Margin="0,0,10,0" Title="Total Chain Valuation" Value="{Binding TotalChainValuation}" Subtitle="Across all warehouses" IconGlyph="🌐" />
-            <controls:MetricCard Margin="0,0,10,0" Title="Active Branches" Value="{Binding BranchCountDisplay}" Subtitle="Local + synced branches" IconGlyph="🏥" />
-            <controls:MetricCard Margin="0,0,10,0" Title="Low / Stock-Out" Value="{Binding LowOrStockoutCount}" Subtitle="Needs replenishment" IconGlyph="⚠" />
-            <controls:MetricCard Title="Expiry Exposure" Value="{Binding ExpiryExposureCount}" Subtitle="Expired or &lt;= 30d batches" IconGlyph="⏰" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Total Chain Valuation" Value="{Binding TotalChainValuation}" Subtitle="Across all warehouses" IconGlyph="&#xE825;" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Active Branches" Value="{Binding BranchCountDisplay}" Subtitle="Local + synced branches" IconGlyph="&#xEC1B;" />
+            <controls:MetricCard Margin="0,0,10,0" Title="Low / Stock-Out" Value="{Binding LowOrStockoutCount}" Subtitle="Needs replenishment" IconGlyph="&#xE7BA;" />
+            <controls:MetricCard Title="Expiry Exposure" Value="{Binding ExpiryExposureCount}" Subtitle="Expired or &lt;= 30d batches" IconGlyph="&#xE823;" />
         </UniformGrid>
 
         <!-- Matrix Grid -->
@@ -36,7 +36,7 @@
                     <Button Content="Refresh Matrix" Style="{StaticResource PrimaryButtonStyle}" Margin="0,2,0,2" Command="{Binding LoadMatrixCommand}" />
                 </WrapPanel>
 
-                <DataGrid ItemsSource="{Binding MatrixRows}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="340">
+                <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding MatrixRows}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="340">
                     <DataGrid.Columns>
                         <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="100" />
                         <DataGridTextColumn Header="Medicine / Product" Binding="{Binding ProductName}" Width="*" MinWidth="140" />
@@ -46,10 +46,10 @@
                         <DataGridTextColumn Header="Valuation (ETB)" Binding="{Binding ValuationEtb, StringFormat=N2}" Width="125" />
                         <DataGridTextColumn Header="Near Exp" Binding="{Binding NearExpiryCount}" Width="80" />
                         <DataGridTextColumn Header="Health" Binding="{Binding StockHealth}" Width="95" />
-                        <DataGridTemplateColumn Header="Rebalance" Width="105">
+                        <DataGridTemplateColumn Header="Rebalance" Width="46">
                             <DataGridTemplateColumn.CellTemplate>
                                 <DataTemplate>
-                                    <Button Content="Transfer" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4"
+                                    <Button Style="{StaticResource IconButtonStyle}" Content="&#xE8AB;" ToolTip="Transfer / Rebalance"
                                             Command="{Binding DataContext.LaunchRebalanceCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                             CommandParameter="{Binding}" />
                                 </DataTemplate>

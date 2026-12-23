@@ -75,9 +75,37 @@
             <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
                 <views:SettingsView />
             </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LabelDesignerViewModel}">
+                <views:LabelDesignerView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:IntegrationsViewModel}">
+                <views:IntegrationsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ImportExportViewModel}">
+                <views:ImportExportView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AuditLogsViewModel}">
+                <views:AuditLogsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:BackupRestoreViewModel}">
+                <views:BackupRestoreView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:BranchesHealthViewModel}">
+                <views:BranchesHealthView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AdminOverviewViewModel}">
+                <views:AdminOverviewView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ConsolidatedFinancialsViewModel}">
+                <views:ConsolidatedFinancialsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:StockCountViewModel}">
+                <views:StockCountView />
+            </DataTemplate>
             <DataTemplate DataType="{x:Type vm:ModulePlaceholderViewModel}">
                 <views:ModulePlaceholderView />
             </DataTemplate>
         </ResourceDictionary>
     </Application.Resources>
 </Application>
+

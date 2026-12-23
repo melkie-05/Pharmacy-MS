@@ -148,7 +148,7 @@
                                 </StackPanel>
                             </DockPanel>
 
-                            <DataGrid ItemsSource="{Binding Warehouses}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                            <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Warehouses}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="110" />
                                     <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" MinWidth="140" />
@@ -171,7 +171,7 @@
                                 </StackPanel>
                             </DockPanel>
 
-                            <DataGrid ItemsSource="{Binding CashRegisters}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                            <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding CashRegisters}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="120" />
                                     <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" MinWidth="140" />
@@ -196,7 +196,7 @@
                 <Border Grid.Column="0" Style="{StaticResource CardStyle}">
                     <DockPanel>
                         <TextBlock DockPanel.Dock="Top" Text="Configured Tax Codes" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,12" />
-                        <DataGrid ItemsSource="{Binding TaxCodes}" SelectedItem="{Binding SelectedTaxCode}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding TaxCodes}" SelectedItem="{Binding SelectedTaxCode}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Code" Binding="{Binding Code}" Width="100" />
                                 <DataGridTextColumn Header="Name" Binding="{Binding Name}" Width="*" MinWidth="140" />
@@ -270,7 +270,7 @@
                         <TextBlock Text="Registered Workstations &amp; Devices" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
                         <controls:StatusBadge DockPanel.Dock="Right" Text="Local Device Active" Severity="Success" HorizontalAlignment="Right" />
                     </DockPanel>
-                    <DataGrid ItemsSource="{Binding Devices}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Devices}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Device Code" Binding="{Binding DeviceCode}" Width="200" />
                             <DataGridTextColumn Header="Machine Name" Binding="{Binding MachineName}" Width="200" />
@@ -292,7 +292,7 @@
                         <Button DockPanel.Dock="Right" Content="Create Verified Backup Now" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding CreateBackupNowCommand}" />
                     </DockPanel>
 
-                    <DataGrid ItemsSource="{Binding BackupHistories}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding BackupHistories}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Backup File" Binding="{Binding FileName}" Width="240" />
                             <DataGridTextColumn Header="Created (UTC)" Binding="{Binding CreatedBackupAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
@@ -315,7 +315,7 @@
                         <controls:StatusBadge DockPanel.Dock="Right" Text="Standalone Offline Mode" Severity="Info" HorizontalAlignment="Right" />
                     </DockPanel>
 
-                    <DataGrid ItemsSource="{Binding SyncOutboxEvents}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding SyncOutboxEvents}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Created (UTC)" Binding="{Binding CreatedAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
                             <DataGridTextColumn Header="Aggregate" Binding="{Binding AggregateType}" Width="120" />

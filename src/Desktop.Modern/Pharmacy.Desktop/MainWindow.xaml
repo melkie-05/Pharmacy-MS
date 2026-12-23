@@ -59,7 +59,7 @@
                                 Cursor="Hand"
                                 Padding="6"
                                 ToolTip="Collapse / Expand Sidebar">
-                            <TextBlock Text="☰" FontSize="16" />
+                            <TextBlock Text="&#xE700;" FontFamily="Segoe MDL2 Assets" FontSize="16" />
                         </Button>
                     </Grid>
                 </Border>
@@ -155,7 +155,8 @@
                                                                     Background="Transparent">
                                                                 <StackPanel Orientation="Horizontal">
                                                                     <TextBlock Text="{Binding IconGlyph}"
-                                                                               FontSize="14.5"
+                                                                               FontFamily="Segoe MDL2 Assets"
+                                                                               FontSize="15"
                                                                                Width="24"
                                                                                TextAlignment="Center"
                                                                                Foreground="{StaticResource Brush.TextOnDark}"
@@ -167,6 +168,7 @@
                                                                                Margin="10,0,0,0"
                                                                                Foreground="{StaticResource Brush.TextOnDark}"
                                                                                VerticalAlignment="Center"
+                                                                               TextTrimming="CharacterEllipsis"
                                                                                Visibility="{Binding DataContext.IsSidebarExpanded, RelativeSource={RelativeSource AncestorType=Window}, Converter={StaticResource BoolToVis}}" />
                                                                 </StackPanel>
                                                             </Border>
@@ -262,14 +264,14 @@
                                 Command="{Binding ShowNotificationsCommand}"
                                 Margin="0,0,4,0"
                                 ToolTip="Notifications">
-                            <TextBlock Text="🔔" FontSize="15" />
+                            <TextBlock Text="&#xEA8F;" FontFamily="Segoe MDL2 Assets" FontSize="15" />
                         </Button>
 
                         <Button Style="{StaticResource GhostButtonStyle}"
                                 Command="{Binding ChangePasswordCommand}"
                                 Margin="0,0,4,0"
                                 ToolTip="Change Password">
-                            <TextBlock Text="🔑" FontSize="14" />
+                            <TextBlock Text="&#xE72E;" FontFamily="Segoe MDL2 Assets" FontSize="14" />
                         </Button>
 
                         <Button Style="{StaticResource SecondaryButtonStyle}"

@@ -94,6 +94,13 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
+using (var scope = app.Services.CreateScope())
+{
+    var seeder = scope.ServiceProvider.GetRequiredService<Pharmacy.Server.Infrastructure.Persistence.ServerDatabaseSeeder>();
+    var seedPassword = builder.Configuration["Seed:AdminPassword"];
+    await seeder.SeedAsync(seedPassword, app.Environment.IsDevelopment());
+}
+
 app.UseMiddleware<GlobalExceptionMiddleware>();
 
 if (app.Environment.IsDevelopment())

@@ -61,7 +61,7 @@
 
                 <!-- Left: Catalog Grid -->
                 <Border Grid.Column="0" Style="{StaticResource CardStyle}" Padding="14">
-                    <DataGrid ItemsSource="{Binding Products}"
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Products}"
                               SelectedItem="{Binding SelectedProduct}"
                               Style="{StaticResource ModernDataGridStyle}"
                               IsReadOnly="True">
@@ -86,15 +86,10 @@
                                 <DataGridTemplateColumn.CellTemplate>
                                     <DataTemplate>
                                         <StackPanel Orientation="Horizontal">
-                                            <Button Content="Edit"
-                                                    Style="{StaticResource SecondaryButtonStyle}"
-                                                    Padding="8,4"
-                                                    Margin="0,0,6,0"
+                                            <Button Style="{StaticResource IconButtonStyle}" Content="&#xE70F;" ToolTip="Edit"
                                                     Command="{Binding DataContext.BeginEditProductCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}" />
-                                            <Button Content="Off"
-                                                    Style="{StaticResource DangerButtonStyle}"
-                                                    Padding="8,4"
+                                            <Button Style="{StaticResource IconButtonDangerStyle}" Content="&#xE74D;" ToolTip="Deactivate"
                                                     Command="{Binding DataContext.DeactivateProductCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}" />
                                         </StackPanel>
@@ -407,7 +402,7 @@
                     <TabItem Header="7. Attachments &amp; History">
                         <StackPanel Margin="0,14,0,0">
                             <TextBlock Text="Product Change Audit History" Style="{StaticResource Text.SectionTitle}" Margin="0,0,0,8" />
-                            <DataGrid ItemsSource="{Binding ProductAuditLogs}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MaxHeight="260">
+                            <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding ProductAuditLogs}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MaxHeight="260">
                                 <DataGrid.Columns>
                                     <DataGridTextColumn Header="Timestamp (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
                                     <DataGridTextColumn Header="User" Binding="{Binding Username}" Width="120" />

@@ -5,6 +5,6 @@
     <Grid VerticalAlignment="Top">
         <controls:EmptyState Title="{Binding ModuleTitle}"
                              Message="{Binding Description}"
-                             IconGlyph="🧩" />
+                             IconGlyph="&#xE8F1;" />
     </Grid>
 </UserControl>

@@ -13,3 +13,4 @@ D:\PharmacyManagementSystem\src\Shared\Pharmacy.Application\obj\Debug\netstandar
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Application\obj\Debug\netstandard2.0\Pharmacy.E41351CE.Up2Date
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Application\obj\Debug\netstandard2.0\Pharmacy.Application.dll
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Application\obj\Debug\netstandard2.0\Pharmacy.Application.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Application\obj\Debug\netstandard2.0\Pharmacy.Application.sourcelink.json

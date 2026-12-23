@@ -36,7 +36,7 @@
                         <controls:StatusBadge Text="{Binding TotalEntriesDisplay, StringFormat='{}{0} Ledger Entries'}" Severity="Info" />
                     </WrapPanel>
 
-                    <DataGrid ItemsSource="{Binding Entries}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="380">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Entries}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="380">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Date (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="140" />
                             <DataGridTextColumn Header="Medicine" Binding="{Binding Product.Name}" Width="165" />

@@ -123,7 +123,7 @@
                                                 Command="{Binding ToggleSearchPickerCommand}" />
                                     </DockPanel>
 
-                                    <DataGrid Grid.Row="1"
+                                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" Grid.Row="1"
                                               Style="{StaticResource ModernDataGridStyle}"
                                               ItemsSource="{Binding SearchResults}"
                                               MaxHeight="250"
@@ -139,9 +139,7 @@
                                             <DataGridTemplateColumn Header="" Width="76">
                                                 <DataGridTemplateColumn.CellTemplate>
                                                     <DataTemplate>
-                                                        <Button Content="+ Add"
-                                                                Style="{StaticResource PrimaryButtonStyle}"
-                                                                Padding="8,4"
+                                                        <Button Style="{StaticResource IconButtonStyle}" Content="&#xE710;" ToolTip="Add to Cart"
                                                                 Command="{Binding DataContext.AddToCartCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                                 CommandParameter="{Binding}" />
                                                     </DataTemplate>
@@ -197,7 +195,7 @@
                         </DockPanel>
 
                         <!-- Active Cart DataGrid -->
-                        <DataGrid Grid.Row="1"
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" Grid.Row="1"
                                   Style="{StaticResource ModernDataGridStyle}"
                                   ItemsSource="{Binding CartItems}"
                                   AutoGenerateColumns="False"
@@ -259,10 +257,7 @@
                                 <DataGridTemplateColumn Header="" Width="42">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
-                                            <Button Content="✕"
-                                                    Style="{StaticResource DangerButtonStyle}"
-                                                    Padding="6,3"
-                                                    FontSize="11"
+                                            <Button Style="{StaticResource IconButtonDangerStyle}" Content="&#xE711;" ToolTip="Remove Line"
                                                     Command="{Binding DataContext.RemoveCartItemCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                     CommandParameter="{Binding}" />
                                         </DataTemplate>

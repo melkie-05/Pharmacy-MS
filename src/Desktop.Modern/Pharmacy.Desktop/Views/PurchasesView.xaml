@@ -79,7 +79,7 @@
                             </WrapPanel>
                         </DockPanel>
 
-                        <DataGrid ItemsSource="{Binding PurchaseOrders}" SelectedItem="{Binding SelectedOrder}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding PurchaseOrders}" SelectedItem="{Binding SelectedOrder}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="PO Number" Binding="{Binding OrderNumber}" Width="160" />
                                 <DataGridTextColumn Header="Supplier" Binding="{Binding SupplierName}" Width="200" />
@@ -87,19 +87,19 @@
                                 <DataGridTextColumn Header="Lines" Binding="{Binding LineCount}" Width="70" />
                                 <DataGridTextColumn Header="Total (ETB)" Binding="{Binding GrandTotal, StringFormat=N2}" Width="120" />
                                 <DataGridTextColumn Header="Status" Binding="{Binding Status}" Width="130" />
-                                <DataGridTemplateColumn Header="Actions" Width="*" MinWidth="140">
+                                <DataGridTemplateColumn Header="Actions" Width="*" MinWidth="190">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Content="Submit" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE724;" ToolTip="Submit PO"
                                                         Command="{Binding DataContext.SubmitPoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <Button Content="Approve" Style="{StaticResource PrimaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE73E;" ToolTip="Approve PO"
                                                         Command="{Binding DataContext.ApprovePoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <Button Content="Receive" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE7B8;" ToolTip="Receive Goods"
                                                         Command="{Binding DataContext.OpenReceiveForPoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <Button Content="🖨 Print / Share" Style="{StaticResource SecondaryButtonStyle}" Padding="8,4" Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE749;" ToolTip="Print / Share PO"
                                                         Command="{Binding DataContext.PrintPoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
-                                                <Button Content="Cancel" Style="{StaticResource DangerButtonStyle}" Padding="8,4"
+                                                <Button Style="{StaticResource IconButtonDangerStyle}" Content="&#xE711;" ToolTip="Cancel PO"
                                                         Command="{Binding DataContext.CancelPoCommand, RelativeSource={RelativeSource AncestorType=UserControl}}" CommandParameter="{Binding}" />
                                             </StackPanel>
                                         </DataTemplate>
@@ -157,7 +157,7 @@
                             <TextBlock Text="{Binding NewPoTotalDisplay}" Style="{StaticResource Text.KpiValue}" HorizontalAlignment="Right" />
                         </DockPanel>
 
-                        <DataGrid ItemsSource="{Binding NewPoLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding NewPoLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="SKU" Binding="{Binding Sku}" Width="120" />
                                 <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="*" MinWidth="140" />
@@ -205,7 +205,7 @@
                                 Command="{Binding PostGoodsReceiptCommand}" />
                     </Grid>
 
-                    <DataGrid ItemsSource="{Binding ReceiveLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="False">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding ReceiveLines}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="False">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Product" Binding="{Binding ProductName}" Width="220" IsReadOnly="True" />
                             <DataGridTextColumn Header="Remaining" Binding="{Binding RemainingQuantity}" Width="90" IsReadOnly="True" />
@@ -229,7 +229,7 @@
                         <TextBlock Text="Posted Goods Receipts" Style="{StaticResource Text.SectionTitle}" DockPanel.Dock="Left" />
                         <controls:StatusBadge DockPanel.Dock="Right" Text="Stock Ledger Synchronized" Severity="Success" HorizontalAlignment="Right" />
                     </DockPanel>
-                    <DataGrid ItemsSource="{Binding GoodsReceipts}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding GoodsReceipts}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="GRN Number" Binding="{Binding ReceiptNumber}" Width="170" />
                             <DataGridTextColumn Header="Supplier" Binding="{Binding Supplier.Name}" Width="220" />

@@ -139,6 +139,15 @@ public partial class App : System.Windows.Application
         services.AddTransient<NotificationsViewModel>();
         services.AddTransient<AdministrationViewModel>();
         services.AddTransient<SettingsViewModel>();
+        services.AddTransient<LabelDesignerViewModel>();
+        services.AddTransient<IntegrationsViewModel>();
+        services.AddTransient<ImportExportViewModel>();
+        services.AddTransient<AuditLogsViewModel>();
+        services.AddTransient<BackupRestoreViewModel>();
+        services.AddTransient<BranchesHealthViewModel>();
+        services.AddTransient<AdminOverviewViewModel>();
+        services.AddTransient<ConsolidatedFinancialsViewModel>();
+        services.AddTransient<StockCountViewModel>();
         services.AddTransient<MainWindow>();
     }
 
@@ -174,3 +183,4 @@ public partial class App : System.Windows.Application
         e.SetObserved();
     }
 }
+

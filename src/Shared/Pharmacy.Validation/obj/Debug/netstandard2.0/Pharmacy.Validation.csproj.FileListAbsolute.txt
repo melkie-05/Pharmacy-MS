@@ -13,3 +13,4 @@ D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.41319FB3.Up2Date
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.dll
 D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.pdb
+D:\PharmacyManagementSystem\src\Shared\Pharmacy.Validation\obj\Debug\netstandard2.0\Pharmacy.Validation.sourcelink.json

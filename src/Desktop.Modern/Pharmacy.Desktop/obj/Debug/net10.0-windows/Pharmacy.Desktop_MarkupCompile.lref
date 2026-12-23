@@ -2,9 +2,14 @@
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\App.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\MainWindow.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\AdministrationView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\AdminOverviewView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\AuditLogsView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\BackupRestoreView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\BatchExpiryView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\BranchesHealthView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\CashView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\CentralInventoryView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\ConsolidatedFinancialsView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\ControlledRegisterView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\InventoryView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\LoginWindow.xaml;;
@@ -15,6 +20,7 @@ FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\Prescript
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\ProductsView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\PurchasesView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\SettingsView.xaml;;
-FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\SyncCenterView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\StockCountView.xaml;;
 FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\SuppliersView.xaml;;
+FD:\PharmacyManagementSystem\src\Desktop.Modern\Pharmacy.Desktop\Views\SyncCenterView.xaml;;
 

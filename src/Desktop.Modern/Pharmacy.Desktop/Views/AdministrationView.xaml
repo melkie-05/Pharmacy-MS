@@ -40,7 +40,7 @@
                                     Visibility="{Binding CanManageUsers, Converter={StaticResource BoolToVis}}" />
                         </DockPanel>
 
-                        <DataGrid ItemsSource="{Binding Users}"
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Users}"
                                   SelectedItem="{Binding SelectedUser}"
                                   Style="{StaticResource ModernDataGridStyle}"
                                   IsReadOnly="True">
@@ -56,31 +56,20 @@
                                     </DataGridTemplateColumn.CellTemplate>
                                 </DataGridTemplateColumn>
                                 <DataGridTextColumn Header="Last Login (UTC)" Binding="{Binding LastLoginAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
-                                <DataGridTemplateColumn Header="Actions" Width="*" MinWidth="140">
+                                <DataGridTemplateColumn Header="Actions" Width="*" MinWidth="150">
                                     <DataGridTemplateColumn.CellTemplate>
                                         <DataTemplate>
                                             <StackPanel Orientation="Horizontal">
-                                                <Button Content="Edit"
-                                                        Style="{StaticResource SecondaryButtonStyle}"
-                                                        Padding="10,4"
-                                                        Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE70F;" ToolTip="Edit"
                                                         Command="{Binding DataContext.BeginEditUserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}" />
-                                                <Button Content="Toggle Active"
-                                                        Style="{StaticResource SecondaryButtonStyle}"
-                                                        Padding="10,4"
-                                                        Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE8AB;" ToolTip="Activate / Deactivate"
                                                         Command="{Binding DataContext.ToggleUserActiveCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}" />
-                                                <Button Content="Unlock"
-                                                        Style="{StaticResource SecondaryButtonStyle}"
-                                                        Padding="10,4"
-                                                        Margin="0,0,6,0"
+                                                <Button Style="{StaticResource IconButtonStyle}" Content="&#xE785;" ToolTip="Unlock Account"
                                                         Command="{Binding DataContext.UnlockUserCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}" />
-                                                <Button Content="Reset PW"
-                                                        Style="{StaticResource DangerButtonStyle}"
-                                                        Padding="10,4"
+                                                <Button Style="{StaticResource IconButtonDangerStyle}" Content="&#xE72E;" ToolTip="Reset Password"
                                                         Command="{Binding DataContext.ResetUserPasswordCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
                                                         CommandParameter="{Binding}" />
                                             </StackPanel>
@@ -200,7 +189,7 @@
                             </StackPanel>
                         </DockPanel>
 
-                        <DataGrid ItemsSource="{Binding RolePermissions}"
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding RolePermissions}"
                                   Style="{StaticResource ModernDataGridStyle}"
                                   IsReadOnly="False">
                             <DataGrid.Columns>
@@ -242,7 +231,7 @@
                                               HorizontalAlignment="Right" />
                     </DockPanel>
 
-                    <DataGrid ItemsSource="{Binding AuditLogs}"
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding AuditLogs}"
                               Style="{StaticResource ModernDataGridStyle}"
                               IsReadOnly="True">
                         <DataGrid.Columns>

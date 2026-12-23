@@ -41,7 +41,7 @@
                         <Button Content="Filter" Style="{StaticResource SecondaryButtonStyle}" Margin="0,2,0,2" Command="{Binding LoadBatchesCommand}" />
                     </WrapPanel>
 
-                    <DataGrid ItemsSource="{Binding Batches}" SelectedItem="{Binding SelectedBatch}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="380">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Batches}" SelectedItem="{Binding SelectedBatch}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True" MinHeight="380">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Batch ID" Binding="{Binding BatchNumber}" Width="115" />
                             <DataGridTextColumn Header="Medicine / Strength" Binding="{Binding ProductName}" Width="*" MinWidth="140" />

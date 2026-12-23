@@ -68,3 +68,4 @@ D:\PharmacyManagementSystem\src\Backend\Pharmacy.Server.Infrastructure\bin\Debug
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Server.Infrastructure\bin\Debug\net10.0\BuildHost-netcore\tr\System.CommandLine.resources.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Server.Infrastructure\bin\Debug\net10.0\BuildHost-netcore\zh-Hans\System.CommandLine.resources.dll
 D:\PharmacyManagementSystem\src\Backend\Pharmacy.Server.Infrastructure\bin\Debug\net10.0\BuildHost-netcore\zh-Hant\System.CommandLine.resources.dll
+D:\PharmacyManagementSystem\src\Backend\Pharmacy.Server.Infrastructure\obj\Debug\net10.0\Pharmacy.Server.Infrastructure.sourcelink.json

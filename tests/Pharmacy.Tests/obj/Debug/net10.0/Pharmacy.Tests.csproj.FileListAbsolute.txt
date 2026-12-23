@@ -195,7 +195,6 @@ D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Asp.Versionin
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Asp.Versioning.Mvc.dll
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Asp.Versioning.Mvc.ApiExplorer.dll
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll
-D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Microsoft.AspNetCore.OpenApi.dll
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Abstractions.dll
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.JsonWebTokens.dll
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Microsoft.IdentityModel.Logging.dll
@@ -215,3 +214,4 @@ D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Pharmacy.Vali
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Pharmacy.Server.Infrastructure.pdb
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Pharmacy.Api.pdb
 D:\PharmacyManagementSystem\tests\Pharmacy.Tests\bin\Debug\net10.0\Pharmacy.Validation.pdb
+D:\PharmacyManagementSystem\tests\Pharmacy.Tests\obj\Debug\net10.0\Pharmacy.Tests.sourcelink.json

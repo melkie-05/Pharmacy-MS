@@ -19,7 +19,7 @@ public partial class MetricCard : UserControl
 
     public static readonly DependencyProperty IconGlyphProperty =
         DependencyProperty.Register(nameof(IconGlyph), typeof(string), typeof(MetricCard),
-            new PropertyMetadata("•", OnChanged));
+            new PropertyMetadata("\uE7B8", OnChanged));
 
     public MetricCard()
     {

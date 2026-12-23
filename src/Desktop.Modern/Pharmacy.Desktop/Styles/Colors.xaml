@@ -1,15 +1,15 @@
 <ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
 
-    <!-- PharmOS / MediChain Clinical Emerald & Deep Slate Palette -->
-    <Color x:Key="Color.PrimaryNavy">#0F293A</Color>
-    <Color x:Key="Color.PrimaryNavyDark">#0A1D29</Color>
-    <Color x:Key="Color.PrimaryNavyLight">#193D54</Color>
+    <!-- SRS v2.1 Official Clinical Navy & Teal Design System -->
+    <Color x:Key="Color.PrimaryNavy">#16324F</Color>
+    <Color x:Key="Color.PrimaryNavyDark">#0F243A</Color>
+    <Color x:Key="Color.PrimaryNavyLight">#1F4469</Color>
 
-    <Color x:Key="Color.ActionTeal">#0D9488</Color>
-    <Color x:Key="Color.ActionTealHover">#0F766E</Color>
-    <Color x:Key="Color.ActionTealPressed">#115E59</Color>
-    <Color x:Key="Color.ActionTealSoft">#E6F7F4</Color>
+    <Color x:Key="Color.ActionTeal">#176B87</Color>
+    <Color x:Key="Color.ActionTealHover">#12566D</Color>
+    <Color x:Key="Color.ActionTealPressed">#0E4456</Color>
+    <Color x:Key="Color.ActionTealSoft">#E6F4F8</Color>
 
     <Color x:Key="Color.SuccessGreen">#16845B</Color>
     <Color x:Key="Color.SuccessSoft">#E6F5EE</Color>
@@ -25,14 +25,14 @@
     <Color x:Key="Color.InfoSoft">#EFF6FF</Color>
 
     <!-- Neutral Surfaces & Borders -->
-    <Color x:Key="Color.Canvas">#F3F6F9</Color>
+    <Color x:Key="Color.Canvas">#F5F7FA</Color>
     <Color x:Key="Color.Surface">#FFFFFF</Color>
     <Color x:Key="Color.SurfaceAlt">#F8FAFC</Color>
-    <Color x:Key="Color.Border">#E2E8F0</Color>
+    <Color x:Key="Color.Border">#D9E2EC</Color>
     <Color x:Key="Color.BorderStrong">#CBD5E1</Color>
 
     <!-- Text -->
-    <Color x:Key="Color.TextPrimary">#0F172A</Color>
+    <Color x:Key="Color.TextPrimary">#16324F</Color>
     <Color x:Key="Color.TextSecondary">#475569</Color>
     <Color x:Key="Color.TextMuted">#64748B</Color>
     <Color x:Key="Color.TextOnDark">#F1F5F9</Color>

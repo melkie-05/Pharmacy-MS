@@ -19,7 +19,7 @@
                             <Button DockPanel.Dock="Right" Content="Mark Selected Dispensed" Style="{StaticResource PrimaryButtonStyle}" HorizontalAlignment="Right" Command="{Binding DispenseSelectedCommand}" />
                         </DockPanel>
 
-                        <DataGrid ItemsSource="{Binding Prescriptions}" SelectedItem="{Binding SelectedPrescription}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                        <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding Prescriptions}" SelectedItem="{Binding SelectedPrescription}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                             <DataGrid.Columns>
                                 <DataGridTextColumn Header="Rx Number" Binding="{Binding PrescriptionNumber}" Width="150" />
                                 <DataGridTextColumn Header="Patient" Binding="{Binding Customer.FullName}" Width="180" />
@@ -78,7 +78,7 @@
                         </DockPanel>
                     </Border>
 
-                    <DataGrid ItemsSource="{Binding ControlledRegister}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
+                    <DataGrid ScrollViewer.HorizontalScrollBarVisibility="Auto" ScrollViewer.VerticalScrollBarVisibility="Auto" ItemsSource="{Binding ControlledRegister}" Style="{StaticResource ModernDataGridStyle}" IsReadOnly="True">
                         <DataGrid.Columns>
                             <DataGridTextColumn Header="Date (UTC)" Binding="{Binding OccurredAtUtc, StringFormat={}{0:yyyy-MM-dd HH:mm}}" Width="150" />
                             <DataGridTextColumn Header="Medicine" Binding="{Binding Product.Name}" Width="200" />

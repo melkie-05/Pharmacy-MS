@@ -77,30 +77,66 @@ public sealed partial class MainWindowViewModel : ViewModelBase
 
     private void RegisterAllNavigationItems()
     {
-        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("Overview", "Dashboard", "🏠", "Executive Overview", PermissionKeys.OverviewView)));
-        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("POS", "Point of Sale (POS)", "🛒", "Fast Checkout", PermissionKeys.PosSaleCreate)));
-        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("Sales", "Sales & Returns", "🧾", "Invoices & Refunds", PermissionKeys.SaleView)));
+        // Screen 02
+        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("Overview", "Main Dashboard", "", "Screen 02 · KPIs & Alerts", PermissionKeys.OverviewView)));
+        // Screen 03
+        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("POS", "Point of Sale", "", "Screen 03 · FEFO Checkout", PermissionKeys.PosSaleCreate)));
+        // Screen 14
+        _allNavigationItems.Add(("CORE OPERATIONS", new NavigationItem("Sales", "Sales Returns & Refunds", "", "Screen 14 · Invoice Returns", PermissionKeys.SaleView)));
 
-        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Products", "Product Catalog", "💊", "Medicines & Units", PermissionKeys.ProductView)));
-        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Inventory", "Inventory & Stock", "📦", "Valuation & Ledger", PermissionKeys.InventoryView)));
-        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("BatchExpiry", "Batch & Expiry", "⏰", "FEFO & Quarantine", PermissionKeys.InventoryView)));
-        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Purchases", "Purchasing & GRN", "📥", "POs & Receiving", PermissionKeys.PurchaseView)));
-        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Suppliers", "Suppliers & AP", "🚚", "Vendors & Balances", PermissionKeys.SupplierView)));
+        // Screen 04
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Products", "Product & Medicine Catalogue", "", "Screen 04 · Master Data", PermissionKeys.ProductView)));
+        // Screen 05
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Inventory", "Inventory & Stock", "", "Screen 05 · Ledger & Valuation", PermissionKeys.InventoryView)));
+        // Screen 06
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("BatchExpiry", "Batch & Expiry", "", "Screen 06 · FEFO & Quarantine", PermissionKeys.InventoryView)));
+        // Screen 07
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Purchases", "Purchasing & Goods Receiving", "", "Screen 07 · PR/PO/GRN", PermissionKeys.PurchaseView)));
+        // Screen 08
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("Suppliers", "Suppliers & Accounts Payable", "", "Screen 08 · Vendors & AP", PermissionKeys.SupplierView)));
+        // Screen 28
+        _allNavigationItems.Add(("INVENTORY & SUPPLY", new NavigationItem("StockCount", "Stock Count", "", "Screen 28 · Blind Count & Variance", PermissionKeys.InventoryAdjustRequest)));
 
-        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Customers", "Customers & Patients", "👥", "Profiles & Consent", PermissionKeys.CustomerView)));
-        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Prescriptions", "Prescriptions", "📋", "Rx & Dispensing", PermissionKeys.PrescriptionView)));
-        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Controlled", "Controlled Register", "🔒", "Restricted Ledger", PermissionKeys.ControlledDispense)));
+        // Screen 09
+        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Customers", "Customers & Patients", "", "Screen 09 · Profiles & Consent", PermissionKeys.CustomerView)));
+        // Screen 27
+        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Prescriptions", "Prescription & Dispensing", "", "Screen 27 · Rx Validation", PermissionKeys.PrescriptionView)));
+        // Screen 15
+        _allNavigationItems.Add(("CLINICAL & COMPLIANCE", new NavigationItem("Controlled", "Controlled Substance Register", "", "Screen 15 · Immutable Ledger", PermissionKeys.ControlledDispense)));
 
-        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Cash", "Cash & Shifts", "💵", "Register & Expenses", PermissionKeys.CashView)));
-        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Reports", "Reports & Exports", "📊", "Operational & Tax", PermissionKeys.ReportView)));
-        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Notifications", "Alerts & Tasks", "🔔", "Expiry & Stock", PermissionKeys.NotificationView)));
+        // Screen 13
+        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Cash", "Shift & Cash Reconciliation", "", "Screen 13 · Blind Count & Z", PermissionKeys.CashView)));
+        // Screen 10
+        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Reports", "Reports & Analytics", "", "Screen 10 · Reports & Exports", PermissionKeys.ReportView)));
+        // Screen 23
+        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("ConsolidatedFinancials", "Consolidated Financials", "", "Screen 23 · Chain P&L/VAT", PermissionKeys.ReportView)));
+        _allNavigationItems.Add(("FINANCE & ANALYTICS", new NavigationItem("Notifications", "Alerts & Tasks", "", "Operational Alerts", PermissionKeys.NotificationView)));
 
-        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("CentralInventory", "Central Inventory", "🌐", "Cross-Branch Matrix", PermissionKeys.InventoryView)));
-        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("Transfers", "Stock Transfers", "🔄", "Warehouse & Branch", PermissionKeys.TransferView)));
-        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("SyncCenter", "Sync Center", "☁", "Outbox & Cloud Sync", PermissionKeys.SettingsManage)));
+        // Screen 19
+        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("AdminOverview", "Admin & Executive Overview", "", "Screen 19 · Chain KPIs", PermissionKeys.OverviewView)));
+        // Screen 20
+        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("BranchesHealth", "Branches & Health", "", "Screen 20 · Devices & Sync", PermissionKeys.SettingsManage)));
+        // Screen 21
+        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("CentralInventory", "Central Inventory Visibility", "", "Screen 21 · Chain Matrix", PermissionKeys.InventoryView)));
+        // Screen 22
+        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("Transfers", "Branch Stock Transfers", "", "Screen 22 · In-Transit", PermissionKeys.TransferView)));
+        // Screen 12
+        _allNavigationItems.Add(("HQ & MULTI-BRANCH", new NavigationItem("SyncCenter", "Synchronization Center", "", "Screen 12 · Outbox & Conflicts", PermissionKeys.SettingsManage)));
 
-        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("Administration", "Users, Roles & Audit", "🛡", "RBAC & Security", PermissionKeys.UserView)));
-        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("Settings", "Settings & Backup", "⚙", "Org, Tax & Backup", PermissionKeys.SettingsManage)));
+        // Screen 24
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("Administration", "Users & Roles", "", "Screen 24 · Users & Roles", PermissionKeys.UserView)));
+        // Screen 16
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("AuditLogs", "Audit Logs", "", "Screen 16 · Immutable Audit", PermissionKeys.AuditView)));
+        // Screen 17
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("BackupRestore", "Backup & Restore", "", "Screen 17 · Verified Backups", PermissionKeys.SettingsManage)));
+        // Screen 18
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("LabelDesigner", "Barcode & Shelf Label Designer", "", "Screen 18 · ZPL/EPL Labels", PermissionKeys.ProductView)));
+        // Screen 25
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("Integrations", "API & Integrations", "", "Screen 25 · Connectors", PermissionKeys.SettingsManage)));
+        // Screen 26
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("ImportExport", "Data Import & Export", "", "Screen 26 · CSV/XLSX Dry-Run", PermissionKeys.ProductCreate)));
+        // Screen 11
+        _allNavigationItems.Add(("SYSTEM & ADMIN", new NavigationItem("Settings", "Settings & Configuration", "", "Screen 11 · Org/Tax/Devices", PermissionKeys.SettingsManage)));
     }
 
     public override async Task InitializeAsync()
@@ -154,7 +190,8 @@ public sealed partial class MainWindowViewModel : ViewModelBase
         foreach (var (groupName, item) in _allNavigationItems)
         {
             var allowed = _userSession.HasPermission(item.RequiredPermission) ||
-                          (item.Key == "Administration" && (_userSession.HasPermission(PermissionKeys.UserRoleManage) || _userSession.HasPermission(PermissionKeys.AuditView)));
+                          (item.Key == "Administration" && (_userSession.HasPermission(PermissionKeys.UserRoleManage) || _userSession.HasPermission(PermissionKeys.AuditView))) ||
+                          (item.Key == "AuditLogs" && _userSession.HasPermission(PermissionKeys.AuditView));
             if (!allowed) continue;
 
             NavigationItems.Add(item);
@@ -240,7 +277,16 @@ public sealed partial class MainWindowViewModel : ViewModelBase
             "Transfers" => _serviceProvider.GetRequiredService<TransfersViewModel>(),
             "SyncCenter" => _serviceProvider.GetRequiredService<SyncCenterViewModel>(),
             "Administration" => _serviceProvider.GetRequiredService<AdministrationViewModel>(),
+            "LabelDesigner" => _serviceProvider.GetRequiredService<LabelDesignerViewModel>(),
+            "Integrations" => _serviceProvider.GetRequiredService<IntegrationsViewModel>(),
+            "ImportExport" => _serviceProvider.GetRequiredService<ImportExportViewModel>(),
             "Settings" => _serviceProvider.GetRequiredService<SettingsViewModel>(),
+            "AuditLogs" => _serviceProvider.GetRequiredService<AuditLogsViewModel>(),
+            "BackupRestore" => _serviceProvider.GetRequiredService<BackupRestoreViewModel>(),
+            "BranchesHealth" => _serviceProvider.GetRequiredService<BranchesHealthViewModel>(),
+            "AdminOverview" => _serviceProvider.GetRequiredService<AdminOverviewViewModel>(),
+            "ConsolidatedFinancials" => _serviceProvider.GetRequiredService<ConsolidatedFinancialsViewModel>(),
+            "StockCount" => _serviceProvider.GetRequiredService<StockCountViewModel>(),
             _ => new ModulePlaceholderViewModel(item.Title, item.PhaseNote, item.PhaseNote)
         };
 
